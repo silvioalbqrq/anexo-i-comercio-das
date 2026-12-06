@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f4f7fb">
 <title>Anexo I — Comércio · DAS e crédito de ICMS | Simples Nacional</title>
 <meta name="description" content="Calcule o DAS do comércio (Anexo I do Simples Nacional), a repartição dos tributos e o crédito de ICMS da nota fiscal previsto no art. 23 da LC 123/2006, com as regras de 2026 e 2027.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230b1f3a'/><path d='M10.5 12.5h11v9.5a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2z' fill='none' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/><path d='M13 12.5V11a3 3 0 0 1 6 0v1.5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'/><path d='M16 21.5v-5M13.9 18.4 16 16.3l2.1 2.1' fill='none' stroke='%2334d399' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>">
@@ -11,10 +13,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
+  color-scheme:light;
   --navy:#0b1f3a; --navy-2:#12325c;
   --blue:#2563eb; --blue-dark:#1d4ed8; --blue-soft:#eaf1fe;
   --emerald:#0f9f6e; --emerald-light:#34d399; --emerald-soft:#e7f7f1;
-  --ink:#152033; --muted:#5f6f85; --line:#dfe7f1; --bg:#f4f7fb; --card:#ffffff;
+  --ink:#152033; --muted:#5f6f85; --line:#dfe7f1; --line-strong:#7d8ba0; --bg:#f4f7fb; --card:#ffffff;
   --radius:16px;
   --shadow:0 1px 2px rgba(15,37,68,.04),0 14px 34px -14px rgba(15,37,68,.16);
   --shadow-sm:0 1px 2px rgba(15,37,68,.06);
@@ -26,6 +29,12 @@ body{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1
 a{color:inherit;text-decoration:none}
 button,input,select{font:inherit;color:inherit}
 .wrap{width:min(1200px,calc(100% - 40px));margin:0 auto}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:8px;top:-64px;z-index:100;background:#fff;color:var(--navy);padding:10px 14px;border-radius:8px;
+  font-weight:700;font-size:.92rem;box-shadow:var(--shadow);transition:top .15s}
+.skip:focus{top:8px}
+:where(a,button,input,select,summary,[tabindex]):focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.footer :focus-visible{outline-color:#a7f3d0}
 
 /* Topbar */
 .topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
@@ -69,7 +78,7 @@ button,input,select{font:inherit;color:inherit}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px}
 .entrada{position:sticky;top:88px}
 .coluna{display:grid;gap:16px;min-width:0}
-#faixas,#credito{scroll-margin-top:88px}
+#calcular,#faixas,#credito{scroll-margin-top:88px}
 
 /* Section heading */
 .card-h{display:flex;align-items:center;gap:10px;font-size:.88rem;font-weight:800;letter-spacing:-.01em;color:var(--navy);
@@ -81,10 +90,11 @@ button,input,select{font:inherit;color:inherit}
 /* Form */
 label{display:block;font-size:.76rem;font-weight:700;color:var(--navy);margin:16px 0 6px}
 label:first-child{margin-top:0}
-input[type=text],select{width:100%;height:42px;border:1.5px solid var(--line);border-radius:9px;background:#fcfdff;
+input[type=text],select{width:100%;height:42px;border:1.5px solid var(--line-strong);border-radius:9px;background:#fcfdff;
   padding:0 12px;font-size:.9rem;font-weight:600;transition:border-color .18s,box-shadow .18s,background .18s}
 select{padding:0 10px;font-size:.86rem}
 input[type=text]:focus,select:focus{outline:none;border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+input[type=text]:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 input.hl{font-weight:700;color:var(--navy)}
 input[readonly],input:disabled{background:#f4f7fb;color:var(--ink);font-weight:700}
 .hint{font-size:.72rem;color:var(--muted);margin-top:5px;line-height:1.5}
@@ -104,7 +114,7 @@ button{border:0;border-radius:10px;cursor:pointer;font-weight:700;font-size:.82r
 button:active{transform:translateY(1px)}
 .btn-calc{background:var(--blue);color:#fff;flex:1;box-shadow:0 10px 22px -10px rgba(37,99,235,.7)}
 .btn-calc:hover{background:var(--blue-dark)}
-.btn-ex{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.btn-ex{background:#fff;color:var(--navy);border:1.5px solid var(--line-strong)}
 .btn-ex:hover{border-color:var(--blue);color:var(--blue)}
 .btn-print{background:var(--emerald-soft);color:#067a54}
 .btn-print:hover{background:#d5f2e6}
@@ -123,9 +133,11 @@ button:active{transform:translateY(1px)}
 
 /* Tables */
 .tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:4px}
+.tscroll:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:6px}
 table{width:100%;border-collapse:collapse;font-size:.78rem}
 th{text-align:left;font-size:.6rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700;
   padding:8px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+th.rh{font-size:.78rem;font-weight:600;letter-spacing:0;text-transform:none;color:var(--ink);white-space:nowrap}
 th:not(:first-child),td:not(:first-child){text-align:right}
 td{padding:8px 6px;border-bottom:1px solid #f0f4f9;background:transparent}
 td:first-child{white-space:nowrap}
@@ -133,6 +145,8 @@ td.l{text-align:left;font-weight:600;white-space:normal}
 td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
 tr.atual td{background:var(--emerald-soft);font-weight:700}
 tr.atual td:first-child{color:#067a54}
+tr.atual th{background:var(--emerald-soft);font-weight:700}
+tr.atual th:first-child{color:#067a54}
 
 .subcard{background:#f7fafd;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:16px}
 .subcard .card-h{font-size:.72rem;margin-bottom:6px;padding-bottom:8px}
@@ -146,7 +160,7 @@ tr.atual td:first-child{color:#067a54}
 .total-das span:last-child{position:relative;z-index:1;font-size:1.5rem;font-weight:800;letter-spacing:-.03em}
 
 /* Crédito */
-.credito-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}
+.credito-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:4px}
 .credito-grid .full{grid-column:1 / -1}
 .cred-val{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
   background:var(--emerald-soft);border:1px solid #c7ecd9;border-radius:12px;padding:13px 16px;margin-top:14px;font-weight:700}
@@ -176,10 +190,10 @@ tr.atual td:first-child{color:#067a54}
 
 /* Responsivo */
 @media(max-width:1000px){
-  .layout{grid-template-columns:1fr}
+  .layout{grid-template-columns:minmax(0,1fr)}
   .entrada{position:static}
   .nav{display:none}
-  .coluna{grid-template-columns:1fr 1fr;align-items:start}
+  .coluna{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
   .coluna .panel:first-child,.coluna .panel:last-child{grid-column:1 / -1}
 }
 @media(max-width:760px){
@@ -189,9 +203,9 @@ tr.atual td:first-child{color:#067a54}
   .layout{margin-top:-46px}
   .panel{padding:20px}
   .badge-ano{display:none}
-  .coluna{grid-template-columns:1fr}
+  .coluna{grid-template-columns:minmax(0,1fr)}
   .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .credito-grid{grid-template-columns:1fr}
+  .credito-grid{grid-template-columns:minmax(0,1fr)}
   .footer-inner{flex-direction:column}
   .footer-meta{text-align:left}
 }
@@ -221,7 +235,7 @@ tr.atual td:first-child{color:#067a54}
 @media print{
   @page{margin:10mm}
   body{background:#fff;font-size:12px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .topbar,.hero,.footer,.btnrow,.btn-copy,.no-print{display:none !important}
+  .topbar,.hero,.footer,.btnrow,.btn-copy,.no-print,.skip{display:none !important}
   .wrap{width:100%}
   .layout{display:block;margin:0;padding:0}
   .panel{box-shadow:none;border:0;padding:0}
@@ -235,6 +249,7 @@ tr.atual td:first-child{color:#067a54}
 </style>
 </head>
 <body>
+<a class="skip" href="#calcular">Pular para a calculadora</a>
 <header class="topbar">
   <div class="wrap topbar-inner">
     <a class="brand" href="#topo">
@@ -243,7 +258,7 @@ tr.atual td:first-child{color:#067a54}
       </span>
       <span class="brand-text">Anexo<strong>I</strong></span>
     </a>
-    <nav class="nav" aria-label="Navegação principal">
+    <nav class="nav" aria-label="Principal">
       <a href="#calcular">Calculadora</a>
       <a href="#credito">Crédito de ICMS</a>
       <a href="#faixas">Faixas e repartição</a>
@@ -266,45 +281,45 @@ tr.atual td:first-child{color:#067a54}
     </div>
   </section>
 
-  <section class="wrap layout" id="calcular">
+  <form class="wrap layout" id="calcular" tabindex="-1" aria-labelledby="calcTitle" novalidate>
     <div class="panel entrada">
-      <div class="card-h"><span class="tag">L</span> Anexo I — Comércio · DAS (LC 123/2006)</div>
+      <h2 class="card-h" id="calcTitle"><span class="tag">L</span> Anexo I — Comércio · DAS (LC 123/2006)</h2>
       <div class="card-b">
         <span class="pill on" id="pillRegra">Regra 2026</span> <span class="pill" id="pillBase">RBT12 explícita</span>
 
         <label for="ano">Regra vigente</label>
-        <select id="ano">
+        <select id="ano" aria-describedby="anoHint">
           <option value="2026">2026 — regra atual (até 31/12/2026)</option>
           <option value="2027">2027 — nova regra (a partir de 01/01/2027)</option>
         </select>
         <div class="hint" id="anoHint"></div>
 
         <label for="rbt12Das">RBT12 para o DAS — R$</label>
-        <input type="text" id="rbt12Das" class="hl" inputmode="numeric" placeholder="Ex.: 560.548,70" value="560.548,70">
+        <input type="text" id="rbt12Das" class="hl" inputmode="numeric" placeholder="Ex.: 560.548,70" value="560.548,70" aria-describedby="rbt12DasHint">
         <div class="hint" id="rbt12DasHint">Soma da receita bruta dos 12 meses anteriores ao período de apuração (art. 21, II, “a”). No 1º mês de atividade, use a receita do mês × 12.</div>
 
         <label for="recNormal">Revenda de Mercadorias no mês (sem ST) — R$</label>
         <input type="text" id="recNormal" class="hl" inputmode="numeric" placeholder="Ex.: 50.000,00" value="0,00">
 
         <label for="recST">Revenda de Mercadorias no mês com ICMS/ST — R$</label>
-        <input type="text" id="recST" class="hl" inputmode="numeric" placeholder="Ex.: 10.000,00" value="0,00">
-        <label class="check"><input type="checkbox" id="substituto"> Sou <b>substituto tributário</b> (recolho o ICMS-ST por fora do DAS)</label>
+        <input type="text" id="recST" class="hl" inputmode="numeric" placeholder="Ex.: 10.000,00" value="0,00" aria-describedby="stHint">
+        <label class="check"><input type="checkbox" id="substituto" aria-describedby="stHint"> Sou <b>substituto tributário</b> (recolho o ICMS-ST por fora do DAS)</label>
         <div class="hint" id="stHint">Substituído: o ICMS já foi recolhido na cadeia → o DAS exclui a parcela do ICMS (art. 13, §1º, XIII). Substituto: o ICMS da sua operação fica no DAS e o ICMS-ST é recolhido à parte.</div>
 
         <label for="sublimite">Sublimite do ICMS no estado</label>
-        <select id="sublimite">
+        <select id="sublimite" aria-describedby="sublimiteHint">
           <option value="3600000">R$ 3.600.000,00 (regra geral)</option>
           <option value="4800000">R$ 4.800.000,00 (estado não adotou sublimite)</option>
         </select>
-        <div class="hint">Se a receita acumulada no ano ultrapassar o sublimite, o ICMS sai do DAS (art. 24). Alguns estados adotam R$ 1,8 mi.</div>
+        <div class="hint" id="sublimiteHint">Se a receita acumulada no ano ultrapassar o sublimite, o ICMS sai do DAS (art. 24). Alguns estados adotam R$ 1,8 mi.</div>
 
         <label for="rba">Receita bruta acumulada no ano (RBA) — R$ <span class="opt">(opcional)</span></label>
-        <input type="text" id="rba" class="hl" inputmode="numeric" placeholder="Ex.: 3.200.000,00">
-        <div class="hint">Usada no teste do sublimite (art. 24). Se não informada, a RBT12 é usada como referência.</div>
+        <input type="text" id="rba" class="hl" inputmode="numeric" placeholder="Ex.: 3.200.000,00" aria-describedby="rbaHint">
+        <div class="hint" id="rbaHint">Usada no teste do sublimite (art. 24). Se não informada, a RBT12 é usada como referência.</div>
 
         <label for="reducaoICMS">Redução de ICMS do estado — % <span class="opt">(opcional)</span></label>
-        <input type="text" id="reducaoICMS" class="hl" inputmode="numeric" placeholder="Ex.: 30,00">
-        <div class="hint">Art. 60, §4º: considere a redução concedida pelo estado (art. 35) conforme o critério local. Deixe 0 se não houver.</div>
+        <input type="text" id="reducaoICMS" class="hl" inputmode="numeric" placeholder="Ex.: 30,00" aria-describedby="reducaoHint">
+        <div class="hint" id="reducaoHint">Art. 60, §4º: considere a redução concedida pelo estado (art. 35) conforme o critério local. Deixe 0 se não houver.</div>
 
         <label for="inicio">Início de atividade</label>
         <select id="inicio">
@@ -315,15 +330,15 @@ tr.atual td:first-child{color:#067a54}
         </select>
         <div id="mediaWrap" hidden>
           <label for="mediaMensal">Receita bruta média mensal já auferida — R$</label>
-          <input type="text" id="mediaMensal" class="hl" inputmode="numeric" placeholder="Ex.: 20.000,00">
-          <div class="hint">RBT12 = média × 12 (art. 60, §2º / art. 22).</div>
+          <input type="text" id="mediaMensal" class="hl" inputmode="numeric" placeholder="Ex.: 20.000,00" aria-describedby="mediaHint">
+          <div class="hint" id="mediaHint">RBT12 = média × 12 (art. 60, §2º / art. 22).</div>
         </div>
 
         <div class="btnrow">
-          <button class="btn-calc" onclick="calcular()">CALCULAR</button>
-          <button class="btn-ex" onclick="exemplo()">Exemplo</button>
-          <button class="btn-ex" onclick="limpar()">Limpar</button>
-          <button class="btn-print" onclick="window.print()">Imprimir</button>
+          <button type="submit" class="btn-calc">CALCULAR</button>
+          <button type="button" class="btn-ex" id="btnExemplo">Exemplo</button>
+          <button type="button" class="btn-ex" id="btnLimpar">Limpar</button>
+          <button type="button" class="btn-print" id="btnImprimir">Imprimir</button>
         </div>
 
         <div class="formula" id="memoria"></div>
@@ -341,14 +356,15 @@ tr.atual td:first-child{color:#067a54}
           <div class="kpi"><small>Sublimite ICMS</small><strong id="kSublimite">R$ 3,6 mi</strong></div>
         </div>
 
-        <div class="subcard">
-          <div class="card-h"><span class="tag">D</span> Receita × Alíquota efetiva = DAS do mês</div>
-          <div class="tscroll t2"><table>
-            <thead><tr><th></th><th>Receita</th><th>Alíquota</th><th>DAS</th></tr></thead>
+          <div class="subcard">
+          <h3 class="card-h"><span class="tag">D</span> Receita × Alíquota efetiva = DAS do mês</h3>
+          <div class="tscroll t2" tabindex="0" role="region" aria-label="Tabela de receita, alíquota e DAS do mês"><table>
+            <caption class="sr-only">Receita, alíquota efetiva e DAS do mês por tipo de revenda</caption>
+            <thead><tr><th scope="col"><span class="sr-only">Item</span></th><th scope="col">Receita</th><th scope="col">Alíquota</th><th scope="col">DAS</th></tr></thead>
             <tbody>
-              <tr><td class="l">Revenda s/ ST</td><td class="n" id="tRecN">—</td><td class="n" id="tAliqN">—</td><td class="n" id="tDasN">—</td></tr>
-              <tr><td class="l">Revenda c/ ST</td><td class="n" id="tRecS">—</td><td class="n" id="tAliqS">—</td><td class="n" id="tDasS">—</td></tr>
-              <tr style="font-weight:800"><td class="l" colspan="3" style="text-align:right">TOTAL DO MÊS</td><td class="n" id="tDasT">—</td></tr>
+              <tr><th scope="row" class="l rh">Revenda s/ ST</th><td class="n" id="tRecN">—</td><td class="n" id="tAliqN">—</td><td class="n" id="tDasN">—</td></tr>
+              <tr><th scope="row" class="l rh">Revenda c/ ST</th><td class="n" id="tRecS">—</td><td class="n" id="tAliqS">—</td><td class="n" id="tDasS">—</td></tr>
+              <tr style="font-weight:800"><th scope="row" class="l rh" colspan="3" style="text-align:right">TOTAL DO MÊS</th><td class="n" id="tDasT">—</td></tr>
             </tbody>
           </table></div>
         </div>
@@ -359,13 +375,13 @@ tr.atual td:first-child{color:#067a54}
 
     <div class="coluna">
       <div class="panel" id="credito">
-        <div class="card-h"><span class="tag">C</span> Crédito de ICMS na NF — art. 23 LC 123/2006</div>
+        <h2 class="card-h"><span class="tag">C</span> Crédito de ICMS na NF — art. 23 LC 123/2006</h2>
         <div class="card-b">
           <div class="hint">Emitente Simples → destinatário Lucro Real/Presumido (regime normal do ICMS), mercadoria para <b>comercialização ou industrialização</b>. A alíquota do crédito é preenchida automaticamente.</div>
           <div class="credito-grid">
             <div class="full">
               <label for="rbt12Cred">RBT12 para o crédito — R$</label>
-              <input type="text" id="rbt12Cred" class="hl" inputmode="numeric" placeholder="Ex.: 560.548,70" value="560.548,70">
+              <input type="text" id="rbt12Cred" class="hl" inputmode="numeric" placeholder="Ex.: 560.548,70" value="560.548,70" aria-describedby="creditoBaseHint">
               <div class="hint" id="creditoBaseHint"></div>
               <label class="check"><input type="checkbox" id="mesmaBase" checked> Usar a mesma RBT12 do DAS</label>
             </div>
@@ -380,7 +396,7 @@ tr.atual td:first-child{color:#067a54}
           </div>
 
           <label for="tipoOperacao">Tipo da operação na NF</label>
-          <select id="tipoOperacao">
+          <select id="tipoOperacao" aria-describedby="tipoHint credAviso">
             <option value="normal">Normal — ICMS devido no Simples (gera crédito)</option>
             <option value="st">Substituição tributária (substituído) — sem crédito (art. 61, II)</option>
             <option value="isencao">Isenção estadual — sem crédito (art. 61, III)</option>
@@ -395,26 +411,29 @@ tr.atual td:first-child{color:#067a54}
           <div class="cred-val"><span>VALOR DO CRÉDITO DE ICMS</span><span id="credTotal">R$ 0,00</span></div>
           <div class="cred-regra" id="credRegra"></div>
           <div class="obs" id="obsNF"></div>
-          <button class="btn-copy" onclick="copiarObs()">Copiar texto p/ Inf. Complementares</button>
+          <button type="button" class="btn-copy" id="btnCopiar">Copiar texto p/ Inf. Complementares</button>
+          <span id="copyStatus" class="hint" role="status" aria-live="polite"></span>
           <div class="hint" id="credAviso"></div>
         </div>
       </div>
 
       <div class="panel" id="faixas">
-        <div class="card-h"><span class="tag">F</span> Faixas · Alíquota · Valor a deduzir — RBT12</div>
+        <h2 class="card-h"><span class="tag">F</span> Faixas · Alíquota · Valor a deduzir — RBT12</h2>
         <div class="card-b">
-          <div class="tscroll t2"><table id="tabFaixas">
-            <thead><tr><th>Faixa</th><th>De</th><th>Até</th><th>Alíquota</th><th>Deduzir</th></tr></thead>
+          <div class="tscroll t2" tabindex="0" role="region" aria-label="Tabela de faixas, alíquota e valor a deduzir do Anexo I"><table id="tabFaixas">
+            <caption class="sr-only">Faixas do Anexo I: receita bruta, alíquota nominal e valor a deduzir</caption>
+            <thead><tr><th scope="col">Faixa</th><th scope="col">De</th><th scope="col">Até</th><th scope="col">Alíquota</th><th scope="col">Deduzir</th></tr></thead>
             <tbody></tbody>
           </table></div>
         </div>
       </div>
 
       <div class="panel">
-        <div class="card-h"><span class="tag">R</span> Repartição dos tributos — Anexo I</div>
+        <h2 class="card-h"><span class="tag">R</span> Repartição dos tributos — Anexo I</h2>
         <div class="card-b">
-          <div class="tscroll"><table id="tabRep">
-            <thead><tr><th>Faixa</th><th>IRPJ</th><th>CSLL</th><th>Cofins</th><th>PIS</th><th>CPP</th><th>ICMS</th></tr></thead>
+          <div class="tscroll" tabindex="0" role="region" aria-label="Tabela de repartição percentual dos tributos por faixa"><table id="tabRep">
+            <caption class="sr-only">Repartição percentual dos tributos em cada faixa do Anexo I</caption>
+            <thead><tr><th scope="col">Faixa</th><th scope="col">IRPJ</th><th scope="col">CSLL</th><th scope="col">Cofins</th><th scope="col">PIS</th><th scope="col">CPP</th><th scope="col">ICMS</th></tr></thead>
             <tbody></tbody>
           </table></div>
           <p class="hint" style="margin-top:8px">6ª faixa: a repartição não tem ICMS. O ICMS é calculado à parte pela fórmula da 5ª faixa (art. 21, II, “b”): {[(RBT12 × 14,30%) − R$ 87.300,00] ÷ RBT12} × 33,50%. Se a RBA ultrapassar o sublimite, o ICMS sai do DAS.</p>
@@ -422,18 +441,21 @@ tr.atual td:first-child{color:#067a54}
       </div>
 
       <div class="panel">
-        <div class="card-h"><span class="tag">E</span> Repartição efetiva + valores em R$</div>
+        <h2 class="card-h"><span class="tag">E</span> Repartição efetiva + valores em R$</h2>
         <div class="card-b">
           <div class="hint" id="repInfo"></div>
-          <div class="tscroll"><table id="tabEfet">
-            <thead><tr><th>Tributo</th><th>% repart.</th><th>% efetivo</th><th>R$ s/ ST</th><th>R$ c/ ST</th></tr></thead>
+          <div class="tscroll" tabindex="0" role="region" aria-label="Tabela de repartição efetiva e valores em reais por tributo"><table id="tabEfet">
+            <caption class="sr-only">Repartição efetiva e valores em reais por tributo, sem e com substituição tributária</caption>
+            <thead><tr><th scope="col">Tributo</th><th scope="col">% repart.</th><th scope="col">% efetivo</th><th scope="col">R$ s/ ST</th><th scope="col">R$ c/ ST</th></tr></thead>
             <tbody></tbody>
-            <tfoot><tr style="font-weight:800"><td class="l">TOTAL</td><td class="n">100,00%</td><td class="n" id="fEf">—</td><td class="n" id="fValN">—</td><td class="n" id="fValS">—</td></tr></tfoot>
+            <tfoot><tr style="font-weight:800"><th scope="row" class="l rh">TOTAL</th><td class="n">100,00%</td><td class="n" id="fEf">—</td><td class="n" id="fValN">—</td><td class="n" id="fValS">—</td></tr></tfoot>
           </table></div>
         </div>
       </div>
     </div>
-  </section>
+  </form>
+
+  <div id="anuncio" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <div class="wrap">
     <div class="foot">
@@ -508,6 +530,15 @@ function parseBR(s){
 function fmtBRL(v){ return v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}); }
 function fmtPct(v,dec=5){ return (v*100).toLocaleString("pt-BR",{minimumFractionDigits:dec,maximumFractionDigits:dec})+"%"; }
 function fmtNum(v){ return v.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2}); }
+let anuncioTimer=null;
+function anunciarResumo(das, credito, semCredito){
+  const el=document.getElementById("anuncio");
+  if(!el) return;
+  clearTimeout(anuncioTimer);
+  anuncioTimer=setTimeout(()=>{
+    el.textContent=`DAS do mês: ${fmtBRL(das)}. `+(semCredito?"Operação sem crédito de ICMS.":`Crédito de ICMS: ${fmtBRL(credito)}.`);
+  },700);
+}
 function maskBR(el){
   el.addEventListener("input",()=>{
     let d=el.value.replace(/\D/g,"").slice(0,13);
@@ -518,9 +549,9 @@ function maskBR(el){
 }
 function buildStatic(){
   document.querySelector("#tabFaixas tbody").innerHTML=FAIXAS.map((f,i)=>
-    `<tr data-fx="${i}"><td><b class="blue">${f.n}</b></td><td class="n">R$ ${fmtNum(f.de)}</td><td class="n">R$ ${fmtNum(f.ate)}</td><td class="n">${fmtPct(f.aliq,2)}</td><td class="n">R$ ${fmtNum(f.pd)}</td></tr>`).join("");
+    `<tr data-fx="${i}"><th scope="row" class="rh"><b class="blue">${f.n}</b></th><td class="n">R$ ${fmtNum(f.de)}</td><td class="n">R$ ${fmtNum(f.ate)}</td><td class="n">${fmtPct(f.aliq,2)}</td><td class="n">R$ ${fmtNum(f.pd)}</td></tr>`).join("");
   document.querySelector("#tabRep tbody").innerHTML=FAIXAS.map((f,i)=>
-    `<tr data-fx="${i}"><td><b>${f.n}</b></td><td class="n">${fmtPct(f.rep.IRPJ,2)}</td><td class="n">${fmtPct(f.rep.CSLL,2)}</td><td class="n">${fmtPct(f.rep.Cofins,2)}</td><td class="n">${fmtPct(f.rep.PIS,2)}</td><td class="n">${fmtPct(f.rep.CPP,2)}</td><td class="n">${f.rep.ICMS===0?"—":fmtPct(f.rep.ICMS,2)}</td></tr>`).join("");
+    `<tr data-fx="${i}"><th scope="row" class="rh"><b>${f.n}</b></th><td class="n">${fmtPct(f.rep.IRPJ,2)}</td><td class="n">${fmtPct(f.rep.CSLL,2)}</td><td class="n">${fmtPct(f.rep.Cofins,2)}</td><td class="n">${fmtPct(f.rep.PIS,2)}</td><td class="n">${fmtPct(f.rep.CPP,2)}</td><td class="n">${f.rep.ICMS===0?"—":fmtPct(f.rep.ICMS,2)}</td></tr>`).join("");
 }
 function marcaFaixa(idx){
   document.querySelectorAll("#tabFaixas tbody tr, #tabRep tbody tr").forEach(r=>r.classList.toggle("atual",+r.dataset.fx===idx));
@@ -532,10 +563,37 @@ function icmsDaFaixa(f, rbt, ef){
   const f5=FAIXAS[4];
   return efetiva(f5,rbt)*f5.rep.ICMS;
 }
-function copiarObs(){
+async function copiarObs(){
   const t=document.getElementById("obsNF").textContent;
-  if(navigator.clipboard&&t) navigator.clipboard.writeText(t);
-  else { const ta=document.createElement("textarea"); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy")}catch(e){} ta.remove(); }
+  const st=document.getElementById("copyStatus");
+  if(!t){ st.textContent="Nada para copiar."; return; }
+  st.textContent="Copiando texto…";
+  let ok=false;
+  const fallback=()=>{
+    try{
+      const ta=document.createElement("textarea");
+      ta.value=t; ta.setAttribute("readonly",""); ta.style.position="fixed"; ta.style.top="-1000px";
+      document.body.appendChild(ta); ta.select();
+      const done=document.execCommand("copy");
+      ta.remove();
+      return done;
+    }catch(e){ return false; }
+  };
+  try{
+    if(navigator.clipboard && window.isSecureContext){
+      await Promise.race([
+        navigator.clipboard.writeText(t).then(()=>{ ok=true; }),
+        new Promise((_,rej)=>setTimeout(()=>rej(new Error("timeout")),1500))
+      ]);
+    }else{
+      ok=fallback();
+    }
+  }catch(e){
+    ok=fallback();
+  }
+  st.textContent=ok
+    ? "Texto copiado para a área de transferência."
+    : "Não foi possível copiar automaticamente. Selecione o texto e use Ctrl+C.";
 }
 function atualizarAno(){
   const ano=+document.getElementById("ano").value;
@@ -549,7 +607,12 @@ function atualizarAno(){
     ? "Soma da receita bruta dos 12 meses anteriores ao período de apuração (art. 21, II, “a”). No 1º mês de atividade, use a receita do mês × 12."
     : "Soma da receita bruta dos 12 meses anteriores ao <b>mês anterior</b> ao período de apuração (art. 21, II, “a”, com a redação de 2027). No 1º mês, use a receita do mês × 12.";
   const optCaixa=document.querySelector('#tipoOperacao option[value="caixa"]');
-  if(optCaixa) optCaixa.hidden = ano===2027;
+  if(optCaixa){
+    optCaixa.disabled = ano===2027;
+    optCaixa.textContent = ano===2027
+      ? "Regime de caixa — indisponível em 2027 (art. 61, V revogado)"
+      : "Regime de caixa — sem crédito (art. 61, V)";
+  }
   if(ano===2027 && document.getElementById("tipoOperacao").value==="caixa"){
     document.getElementById("tipoOperacao").value="normal";
   }
@@ -682,6 +745,7 @@ function calcular(){
   document.getElementById("tipoHint").textContent=th;
 
   document.getElementById("repInfo").textContent=`Faixa ${fD.n} — ${fD.rep.ICMS>0 ? `ICMS = efetiva (${fmtPct(efD,5)}) × ${fmtPct(fD.rep.ICMS,2)}` : "ICMS da 6ª faixa pela fórmula da 5ª faixa"}. ${reducao>0?`Redução de ICMS de ${fmtPct(reducao,2)} aplicada. `:""}${icmsFora?"ICMS fora do DAS (RBA acima do sublimite).":""}`;
+  anunciarResumo(dasT,vCred,credRate==null);
   let totN=0,totS=0;
   document.querySelector("#tabEfet tbody").innerHTML=TRIBUTOS.map(t=>{
     const pr=fD.rep[t];
@@ -697,7 +761,7 @@ function calcular(){
     totN+=vN; totS+=vS;
     const prTxt=(t==="ICMS" && fD.rep.ICMS===0)?"—":fmtPct(pr,2);
     const stTag=(t==="ICMS" && (icmsFora||!substituto))?" (ST)":"";
-    return `<tr><td class="l"><b>${t==="PIS"?"PIS/Pasep":t}</b></td><td class="n">${prTxt}</td><td class="n">${fmtPct(pe,6)}</td><td class="n">${fmtBRL(vN)}</td><td class="n">${fmtBRL(vS)}${stTag}</td></tr>`;
+    return `<tr><th scope="row" class="l rh"><b>${t==="PIS"?"PIS/Pasep":t}</b></th><td class="n">${prTxt}</td><td class="n">${fmtPct(pe,6)}</td><td class="n">${fmtBRL(vN)}</td><td class="n">${fmtBRL(vS)}${stTag}</td></tr>`;
   }).join("");
   document.getElementById("fEf").textContent=fmtPct(dasRateN,5);
   document.getElementById("fValN").textContent=fmtBRL(totN);
@@ -738,6 +802,11 @@ document.getElementById("inicio").addEventListener("change",toggleMedia);
 document.getElementById("substituto").addEventListener("change",calcular);
 document.getElementById("destinacao").addEventListener("change",calcular);
 document.getElementById("mesmaBase").addEventListener("change",calcular);
+document.getElementById("calcular").addEventListener("submit",function(e){ e.preventDefault(); calcular(); });
+document.getElementById("btnExemplo").addEventListener("click",exemplo);
+document.getElementById("btnLimpar").addEventListener("click",limpar);
+document.getElementById("btnImprimir").addEventListener("click",function(){ window.print(); });
+document.getElementById("btnCopiar").addEventListener("click",copiarObs);
 buildStatic();
 document.getElementById("ano").value = ANO_ATUAL>=2027 ? "2027" : "2026";
 atualizarAno();
